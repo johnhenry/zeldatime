@@ -10,8 +10,8 @@
   "scripts": {
     "dev": "vite",
     "sitemap": "node --experimental-strip-types scripts/generate-sitemap.mjs",
-    "build": "npm run sitemap && vite build && tsc --noEmit",
-    "start": "node server.js"
+    "build": "npm run sitemap && vite build && node scripts/make-404.mjs && tsc --noEmit",
+    "preview": "npx --yes serve dist/client"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.144.0",
@@ -21,8 +21,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-markdown": "^9.0.1",
-    "remark-gfm": "^4.0.0",
-    "srvx": "^0.10.0"
+    "remark-gfm": "^4.0.0"
   },
   "devDependencies": {
     "@types/d3-scale": "^4.0.9",

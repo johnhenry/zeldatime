@@ -35,3 +35,14 @@ npm start         # run the production build (server.js)
 ```
 
 See [`ARCHITECTURE.md`](ARCHITECTURE.md) for how the app fits together.
+
+## Static build
+
+This site is prerendered to fully static files (TanStack Start prerender; no server runtime).
+
+```
+npm install
+npm run build     # sitemap + route list, vite build (prerenders every route), scripts/make-404.mjs, tsc
+```
+
+Output is `dist/client/`: one `index.html` per route, `404.html`, hashed `assets/`, `_headers`. Upload it to any static host (Cellar Pages project `zeldatime`) and serve `404.html` with status 404 for unknown paths. The prerendered routes come from `scripts/pages.json`, written by `npm run sitemap`.

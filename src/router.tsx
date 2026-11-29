@@ -4,6 +4,8 @@ import { routeTree } from "./routeTree.gen";
 export function getRouter() {
   const router = createRouter({
     routeTree,
+    // Static hosts redirect /about to /about/; keep the URL as served so hydration matches.
+    trailingSlash: "preserve",
     defaultPreload: "intent",
     scrollRestoration: true,
     // View Transitions API: progressive enhancement, no-op where unsupported.
