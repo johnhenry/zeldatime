@@ -63,4 +63,6 @@ ${allPaths.map((p) => `  <url><loc>${SITE_ORIGIN}${p}</loc></url>`).join("\n")}
 `;
 
 writeFileSync(join(ROOT, "public/sitemap.xml"), xml);
+// Route list for the TanStack Start prerenderer (vite.config.ts).
+writeFileSync(join(ROOT, "scripts/pages.json"), JSON.stringify(allPaths, null, 2) + "\n");
 console.log(`sitemap.xml written with ${allPaths.length} URLs (${games.length} games, ${activeBranchIds.length} branches, ${threadIds.length} threads)`);
